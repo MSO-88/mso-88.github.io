@@ -1,0 +1,11 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.bayyinat.app",
+    "sha256_cert_fingerprints": [
+      "47:20:C9:4F:E8:8F:FB:D8:0D:32:C8:D8:FD:64:FA:D9:DF:B0:12:3A:94:78:81:48:75:14:5A:54:F7:F1:AC:01",
+      "0D:A4:C1:58:51:E5:93:F0:81:69:8B:19:83:1A:59:D2:CE:B1:8D:10:DD:3E:2E:B8:B6:D3:2E:D9:28:AB:66:E0"
+    ]
+  }
+}]

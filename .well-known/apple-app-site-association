@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["94Y6DVVA2L.com.bayyinat.app"],
+        "components": [
+          { "/": "/k/*", "comment": "invitation to a shared khatma" },
+          { "/": "/k", "comment": "invitation to a shared khatma (code in ?c=)" }
+        ]
+      }
+    ]
+  }
+}
