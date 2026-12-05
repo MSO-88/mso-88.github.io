@@ -26,22 +26,42 @@
 </head>
 <body>
 <div class="card">
-  <h1>دعوة إلى ختمة القرآن</h1>
-  <p>دُعيت إلى ختمة مشتركة في تطبيق «بيّنات»</p>
-  <div class="label">رمز الدعوة</div>
+  <h1 id="h">دعوة إلى ختمة القرآن</h1>
+  <p id="sub">دُعيت إلى ختمة مشتركة في تطبيق «بيّنات»</p>
+  <div class="label" id="label">رمز الدعوة</div>
   <div class="code" id="code">—</div>
   <a class="btn primary" id="open" href="#">افتح في تطبيق بيّنات</a>
   <a class="btn plain" href="https://play.google.com/store/apps/details?id=com.bayyinat.app">تنزيل من Google Play</a>
   <a class="btn plain" href="https://apps.apple.com/app/id6841076614">تنزيل من App Store</a>
-  <div class="steps">إن لم يُفتح التطبيق: افتح «الختمة و الورد» ثم «الانضمام برمز»، وأدخل الرمز أعلاه.</div>
-  <div class="en">An invitation to a shared khatma in the Bayyinat app. Open the app → «Khatma and wird» → «Join with a code», and enter the code above.</div>
+  <div class="steps" id="steps">إن لم يُفتح التطبيق: افتح «الختمة و الورد» ثم «الانضمام برمز»، وأدخل الرمز أعلاه.</div>
+  <div class="en" id="en">An invitation to a shared khatma in the Bayyinat app. Open the app → «Khatma and wird» → «Join with a code», and enter the code above.</div>
 </div>
 <script>
+  var params = new URLSearchParams(location.search);
+  var state = (params.get('s') || '').replace(/[^A-Za-z0-9_-]/g, '');
+  if (state) {
+    // a khatma kept without a server: its state travels in the link (see OfflineKhatmaCodec in the app)
+    var title = '', done = 0;
+    try {
+      var b = state.replace(/-/g, '+').replace(/_/g, '/'); while (b.length % 4) b += '=';
+      var bytes = Uint8Array.from(atob(b), function (c) { return c.charCodeAt(0); });
+      var f = new TextDecoder().decode(bytes).split('\n');
+      if (f[0] === 'O1') { title = f[4]; done = f[6].split(',').filter(function (x) { return x.split(':')[1] && x.split(':')[1][0] === '1'; }).length; }
+    } catch (e) {}
+    document.getElementById('h').textContent = title || 'ختمة بلا خادم';
+    document.getElementById('sub').textContent = 'وصلتك حالة ختمة مشتركة بلا خادم في تطبيق «بيّنات»';
+    document.getElementById('label').textContent = 'الأجزاء المنجزة';
+    document.getElementById('code').textContent = done + ' / 30';
+    document.getElementById('open').href = 'bayyinat://go?to=khatma&s=' + state;
+    document.getElementById('steps').textContent = 'إن لم يُفتح التطبيق: انسخ رابط هذه الصفحة، ثم في التطبيق افتح «الختمة و الورد» ← «ختمة العائلة» ← «ختمة بلا خادم»، والصقه في «وصلتك رسالة ختمة؟».';
+    document.getElementById('en').textContent = 'The state of a khatma kept without a server in the Bayyinat app. If the app does not open, copy this page\'s link and paste it in «Khatma without a server» → «Received a khatma\'s message?».';
+  } else {
   // the code: ?c=ABCD2345 or /k/ABCD2345
   var q = new URLSearchParams(location.search).get('c') || location.pathname.split('/k/')[1] || '';
   var code = q.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
   document.getElementById('code').textContent = code ? code.slice(0, 4) + ' ' + code.slice(4) : '—';
   document.getElementById('open').href = 'bayyinat://go?to=khatma&join=' + encodeURIComponent(code);
+  }
 </script>
 </body>
 </html>
